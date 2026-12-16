@@ -33,16 +33,16 @@ TEMOS = [
         "aprasymas": "Pramonės inovacijos, gamybos technologijos ir inžineriniai sprendimai.",
     },
     {
-        "nav": "04 Kickstarter",
+        "nav": "04 Kickstarter, indiegogo",
         "pavadinimas": "04 Sutelktinis finansavimas",
         "kiekis": 2,
         "aprasymas": "Rinkis tik tuos Kickstarter ar panašius projektus, kurie turi veikiantį fizinį prototipą.",
     },
     {
-        "nav": "05 ROL",
-        "pavadinimas": "05 ROL Lithuania ir ROL Group",
+        "nav": "05 AI",
+        "pavadinimas": "05 Dirbtinio intelekto naujienos",
         "kiekis": 2,
-        "aprasymas": "Naujienos, susijusios su įmonėmis „ROL Lithuania“ ir „ROL Group“ (rolgroup). Jei per pastarąją parą naujienų nebuvo, pateik naujausias aktualijas iš pastarųjų savaičių.",
+        "aprasymas": "Naujienos, susijusios su AI pastarosios paros įvykiais.",
     },
     {
         "nav": "06 Lietuva",
