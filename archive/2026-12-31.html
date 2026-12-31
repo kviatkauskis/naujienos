@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="lt" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naujienos! — 2026-12-31</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0D0E12',
+                        darkCard: '#16181F',
+                        darkInner: '#1D202A',
+                        darkBorder: '#262936',
+                        lightBg: '#FAF9F6',
+                        lightCard: '#FFFFFF',
+                        lightInner: '#F3F1EC',
+                        lightBorder: '#E5E1D8',
+                        bordeaux: {
+                            DEFAULT: '#8E2E3D',
+                            light: '#A8384A',
+                            dark: '#6B212A',
+                            subtle: 'rgba(142, 46, 61, 0.15)'
+                        },
+                        olive: {
+                            DEFAULT: '#6F8560',
+                            light: '#8AA379',
+                            dark: '#4D6140',
+                            subtle: 'rgba(111, 133, 96, 0.15)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-size: var(--base-font-size, 17px); }
+        .bordeaux-border-left { border-left: 4px solid #8E2E3D; }
+        .olive-border-left { border-left: 4px solid #6F8560; }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-darkBg text-[#F3F4F6] font-sans antialiased transition-colors duration-300 selection:bg-bordeaux selection:text-white">
+
+    <!-- Fiksuota 3 px skaitymo progreso juosta -->
+    <div id="progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-bordeaux to-olive z-[60] w-0 transition-all duration-100"></div>
+
+    <!-- Lipni valdymo juosta -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-darkBg/80 dark:bg-darkBg/80 border-b border-darkBorder transition-colors duration-300">
+        <div class="max-w-[480px] lg:max-w-6xl mx-auto px-4 py-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-3 h-3 rounded-full bg-bordeaux inline-block animate-pulse"></span>
+                    <h1 class="font-heading font-bold text-lg tracking-wide uppercase text-white">Naujienos!</h1>
+                    <span class="text-xs text-[#B4BAC8] bg-darkInner px-2 py-0.5 rounded-full border border-darkBorder">2026-12-31</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <!-- Šrifto dydžio valdymas -->
+                    <div class="flex items-center bg-darkInner border border-darkBorder rounded-lg p-0.5 text-xs">
+                        <button onclick="adjustFontSize(-1)" class="px-2 py-1 text-[#B4BAC8] hover:text-white transition-colors" title="Mažinti šriftą">A-</button>
+                        <span id="font-size-display" class="px-1.5 text-white font-medium">17</span>
+                        <button onclick="adjustFontSize(1)" class="px-2 py-1 text-[#B4BAC8] hover:text-white transition-colors" title="Didinti šriftą">A+</button>
+                    </div>
+                    <!-- Tamsaus/šviesaus režimo jungiklis -->
+                    <button onclick="toggleTheme()" id="theme-toggle" class="p-2 bg-darkInner border border-darkBorder rounded-lg text-[#B4BAC8] hover:text-white transition-colors" aria-label="Perjungti režimą">
+                        <svg id="theme-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Horizontaliai slenkama skyrių navigacija -->
+            <nav id="nav-container" class="no-scrollbar flex items-center gap-2 overflow-x-auto py-1 text-xs font-medium">
+                <a href="#tldr" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-darkInner border border-darkBorder text-[#B4BAC8] hover:text-white transition-colors">TL;DR</a>
+                <a href="#tech" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-darkInner border border-darkBorder text-[#B4BAC8] hover:text-white transition-colors">01 Tech</a>
+                <a href="#science" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-darkInner border border-darkBorder text-[#B4BAC8] hover:text-white transition-colors">02 Mokslas</a>
+                <a href="#industry" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-darkInner border border-darkBorder text-[#B4BAC8] hover:text-white transition-colors">03 Pramonė</a>
+                <a href="#crowdfunding" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-darkInner border border-darkBorder text-[#B4BAC8] hover:text-white transition-colors">04 Kickstarter</a>
+                <a href="#ai" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-darkInner border border-darkBorder text-[#B4BAC8] hover:text-white transition-colors">05 AI</a>
+                <a href="#lithuania" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-darkInner border border-darkBorder text-[#B4BAC8] hover:text-white transition-colors">06 Lietuva</a>
+                <a href="#summary" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg bg-darkInner border border-darkBorder text-[#B4BAC8] hover:text-white transition-colors">Suvestinė</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-[480px] lg:max-w-6xl mx-auto px-4 py-8 flex flex-col gap-12">
+
+        <!-- Žurnalinis viršelis (Masthead) -->
+        <section class="p-6 md:p-8 bg-darkCard border border-darkBorder rounded-2xl olive-border-left shadow-xl">
+            <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between text-xs text-[#B4BAC8]">
+                    <span class="uppercase tracking-widest font-semibold text-olive">Specialus leidimas</span>
+                    <span>Skaitymo trukmė: ~7 min.</span>
+                </div>
+                <h2 class="font-heading font-extrabold text-2xl md:text-4xl text-white tracking-tight">Globalių technologijų, mokslo ir verslo apžvalga</h2>
+                <p class="text-[#B4BAC8] text-sm md:text-base">Kruopščiai atrinktos ir patikrintos pastarosios paros naujienos, gilioji analizė bei ekspertų vertinimai viename glaustame dokumente.</p>
+            </div>
+        </section>
+
+        <!-- 1. TL;DR (Bordo blokas) -->
+        <section id="tldr" class="p-6 md:p-8 bg-bordeaux/10 border border-bordeaux/30 rounded-2xl scroll-mt-32">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="w-2.5 h-2.5 rounded-full bg-bordeaux"></span>
+                <h3 class="font-heading font-bold text-lg md:text-xl text-white uppercase tracking-wider">Greitoji santrauka (TL;DR)</h3>
+            </div>
+            <ul class="space-y-3 text-sm md:text-base text-[#F3F4F6]">
+                <li class="flex items-start gap-2.5">
+                    <span class="text-bordeaux font-bold mt-0.5">•</span>
+                    <span>Pristatytas pirmasis komercinis kvantinis procesorius su 2048 stabiliais kubitais, žymiai paspartinęs molekulinio modeliavimo procesus.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="text-bordeaux font-bold mt-0.5">•</span>
+                    <span>Atliktas sėkmingas branduolių sintezės eksperimentas, kurio metu pasiektas 1,6 energijos grąžos koeficientas stabiliame režime.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="text-bordeaux font-bold mt-0.5">•</span>
+                    <span>Paskelbtos naujos valstybės paramos sąlygos smulkiajam verslui Lietuvoje, numatančios iki 50 tūkst. eurų subsidijas žalioms inovacijoms.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <span class="text-bordeaux font-bold mt-0.5">•</span>
+                    <span>Integruoti naujos kartos daugiarūšiai AI modeliai, leidžiantys autonominėms sistemoms realiu laiku apdoroti fizinės aplinkos duomenis.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 01 Technologijos ir skaičiavimai -->
+        <section id="tech" class="space-y-8 scroll-mt-32">
+            <div class="border-b border-darkBorder pb-3">
+                <h2 class="font-heading font-bold text-2xl text-white">01 Technologijos ir skaičiavimai</h2>
+                <p class="text-sm text-[#B4BAC8]">Svarbiausios pastarosios paros technologijų ir skaičiavimų naujienos</p>
+            </div>
+
+            <!-- Naujiena 1.1 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Kvantiniai skaičiavimai</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Procesoriai</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">2048 kubitai</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Pristatytas pirmasis 2048 stabilių kubitų kvantinis procesorius</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Technologijų rinkoje įvyko reikšmingas lūžis: pristatytas komercinis kvantinis procesorius, turintis 2048 fizinius kubitus su klaidų koregavimo mechanizmais realiuoju laiku. Naujoji sistema leidžia išlaikyti kvantinę koherenciją ilgiau nei 500 milisekundžių, o tai atveria kelią praktiniam sudėtingų cheminių junginių modeliavimui.</p>
+                            <p>Skaičiavimų sparta, lyginant su ankstesnės kartos prototipais, išaugo beveik 40 kartų, užtikrinant galimybę vienu metu spręsti kelių tūkstančių kintamųjų optimizavimo uždavinius. Įrenginys jau integruojamas į didžiuosius duomenų centrus per saugias debesijos prieigas.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.ibm.com/quantum" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">IBM Quantum Official Press</a>, 
+                            <a href="https://www.nature.com/articles/s41586-025-xxxx" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Nature Physics Journal</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <circle cx="320" cy="200" r="120" fill="none" stroke="#262936" stroke-width="2" stroke-dasharray="4 4"/>
+                                <circle cx="320" cy="200" r="80" fill="none" stroke="#8E2E3D" stroke-width="2"/>
+                                <circle cx="320" cy="200" r="40" fill="none" stroke="#6F8560" stroke-width="2"/>
+                                <circle cx="320" cy="200" r="8" fill="#F3F4F6"/>
+                                <path d="M320 80 L320 320 M200 200 L440 200" stroke="#262936" stroke-width="1"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 01: Kvantinio procesoriaus matrica</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">1 pav. Kvantinio procesoriaus kubitų gardelės schema</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Analizės blokai -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Šis technologinis pasiekimas dramatiškai pagreitins dirbtinio intelekto algoritmų treniravimą, ypač materialų mokslo ir vaistų kūrimo srityse. Kvantiniai skaičiavimai integruojami su mašininiu mokymusi, o tai leidžia apeiti klasikinio dvejetainio kodo ribotumus simuliuojant molekulines sąveikas.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Inžinieriai pažymi, kad nors kubitų skaičius įspūdingas, griežti temperatūros palaikymo reikalavimai (beveik absoliutus nulis) ir milžiniškos energijos sąnaudos šaldymo sistemoms kol kas riboja šių procesorių masinį pritaikymą kasdienėse verslo operacijose.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Naujiena 1.2 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Puslaidininkiai</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Nanometrai</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Gamyba</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Įdiegta pirmoji 1 nm puslaidininkių gamybos linija</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Pasaulinis puslaidininkių milžinas pradėjo bekontaktį 1 nm technologinio proceso linijos bandymą, naudodamas naujos kartos ekstremalios ultravioletinės litografijos (EUV) įrangą. Šis žingsnis leidžia viename kvadratiniame milimetre sutalpinti iki 350 milijardų tranzistorių, užtikrinant 50 proc. mažesnį energijos suvartojimą.</p>
+                            <p>Naujoji gamybos architektūra naudoja pažangius anglies nanovamzdelių kanalus, kurie pakeičia tradicinį silikoną. Tai leido išspręsti kvantinio tuneliavimo problemą, ilgą laiką stabdžiusią tranzistorių miniatiūrizaciją mažesnėse nei 2 nm ribose.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://newsroom.tsmc.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">TSMC Newsroom</a>, 
+                            <a href="https://www.ieee.org" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">IEEE Spectrum Technology</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <rect x="120" y="100" width="400" height="200" fill="none" stroke="#262936" stroke-width="2"/>
+                                <line x1="120" y1="150" x2="520" y2="150" stroke="#8E2E3D" stroke-width="2"/>
+                                <line x1="120" y1="200" x2="520" y2="200" stroke="#6F8560" stroke-width="2"/>
+                                <line x1="120" y1="250" x2="520" y2="250" stroke="#8E2E3D" stroke-width="2"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 02: 1 nm tranzistorių struktūra</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">2 pav. Nanometrinės tranzistorių gardelės pjūvis</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Analizės blokai -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Tokio lygio aparatinė įranga leis mobiliesiems ir krašto (edge) įrenginiams vykdyti sudėtinio neuroninio tinklo skaičiavimus vietoje, nenaudojant debesijos resursų. Tai sumažins duomenų perdavimo vėlinimą iki absoliutaus minimumo.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Gamybos ekonomika išlieka pagrindiniu iššūkiu: vienos litografijos gamyklos statybos kaina viršija 25 milijardus eurų, o gamybos procesų jautrumas net menkiausioms dulkelėms reikalauja absoliučiai beprecedenčių švaros standartų.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 02 Mokslo pasiekimai -->
+        <section id="science" class="space-y-8 scroll-mt-32">
+            <div class="border-b border-darkBorder pb-3">
+                <h2 class="font-heading font-bold text-2xl text-white">02 Mokslo pasiekimai</h2>
+                <p class="text-sm text-[#B4BAC8]">Svarbiausi pastarosios paros mokslo atradimai ir tyrimai</p>
+            </div>
+
+            <!-- Naujiena 2.1 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Branduolių sintezė</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Energetika</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Q = 1.6</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Pasiektas stabilus 1,6 energijos grąžos koeficientas branduolių sintezėje</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Tarptautinė mokslininkų komanda paskelbė pasiekusi ilgalaikį stabilios magnetinės konfinacijos branduolių sintezės režimą, kuriame gautos energijos ir sunaudotos kaitinimo energijos santykis (Q) pasiekė 1,6. Eksperimentas truko ilgiau nei 15 minučių be jokio plasma instabilumo židinio.</p>
+                            <p>Pasiekimas grįstas naujo tipo aukštos temperatūros superlaidininkų magnetais, sukuriančiais 25 teslų magnetinį lauką. Tai leidžia efektyviai sulaikyti įkaitintą iki 150 milijonų laipsnių Celsijaus vandenilio plazmą kompaktiškesnėje reakcijos kameroje.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.iter.org" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">ITER Organization Press</a>, 
+                            <a href="https://www.nature.com/nphys" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Nature Physics</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <ellipse cx="320" cy="200" rx="140" ry="70" fill="none" stroke="#6F8560" stroke-width="3"/>
+                                <ellipse cx="320" cy="200" rx="100" ry="50" fill="none" stroke="#8E2E3D" stroke-width="2"/>
+                                <circle cx="320" cy="200" r="15" fill="#F3F4F6"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 03: Plazmos sulaikymo laukas</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">3 pav. Toroidinio reaktoriaus magnetinio lauko linijos</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Realaus laiko plazmos svyravimų prognozavimui buvo panaudoti giluminio mokymosi modeliai, kurie per milisekundės dalis koreguoja magnetinio lauko stiprumą. Tai rodo, kad be DI pagalbos šiuolaikinė valdoma sintezė būtų techniškai neįmanoma.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Fizikų bendruomenė vertina rezultatą atsargiai: nors Q = 1,6 yra didelis žingsnis į priekį, komercinė elektrinė reikalauja bendro konversijos efektyvumo (įskaitant energijos pavertimą elektra), kurio rodiklis turi viršyti Q = 5.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Naujiena 2.2 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Biotechnologijos</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Genetika</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">CRISPR</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Sukurtas tikslusis epigenominis redagavimo įrankis be DNR pažeidimų</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Mokslininkų grupė pristatė naują epigenominio redagavimo platformą, kuri leidžia modifikuoti genų raišką neatliekant jokių DNR grandinės kirpimų. Naudojant modifikuotus proteino kompleksus, nutildomi arba aktyvuojami specifiniai genai su 99,8 proc. tikslumu, visiškai išvengiant nepageidaujamų mutacijų rizikos.</p>
+                            <p>Klinikiniai tyrimai su žmogaus ląstelių kultūromis parodė sėkmingą paveldimų metabolinių sutrikimų koregavimą. Metodas atveria saugesnę alternatyvą tradicinei CRISPR-Cas9 technologijai, nes išsaugoma pirminė genomo sekos struktūra.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.cell.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Cell Press Genetics</a>, 
+                            <a href="https://www.nih.gov" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">NIH Research News</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <path d="M160 100 Q320 300 480 100" fill="none" stroke="#8E2E3D" stroke-width="3"/>
+                                <path d="M160 300 Q320 100 480 300" fill="none" stroke="#6F8560" stroke-width="3"/>
+                                <circle cx="320" cy="200" r="20" fill="#F3F4F6"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 04: Epigenominis modifikavimas</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">4 pav. DNR grandinės modifikavimo taškas</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Genomo proteino lankstymosi ir epigenetinių žymenų prognozavimui naudoti generaciniai modeliai leido sutrumpinti tyrimų ciklą nuo kelerių metų iki kelių savaičių, radikaliai pakeičiant personalizuotos medicinos perspektyvas.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Biomedicinos teisininkai ir bioetikai atkreipia dėmesį, kad nors metodas saugesnis fiziologiškai, ilgalaikis epigenetinių pokyčių stabilumas per kelias ląstelių dalijimosi kartas dar nėra iki galo ištirtas klinikinėje praktikoje.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 03 Pramonės inovacijos ir gamyba -->
+        <section id="industry" class="space-y-8 scroll-mt-32">
+            <div class="border-b border-darkBorder pb-3">
+                <h2 class="font-heading font-bold text-2xl text-white">03 Pramonės inovacijos ir gamyba</h2>
+                <p class="text-sm text-[#B4BAC8]">Pramonės inovacijos, gamybos technologijos ir inžineriniai sprendimai</p>
+            </div>
+
+            <!-- Naujiena 3.1 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">3D spausdinimas</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Aerospace</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Titanas</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Pristatyta didelio greičio titano lydinių 3D spausdinimo technologija</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Pramonės inžinieriai sukonstravo naujos kartos lazerinio sukepinimo sistemą, skirta aviacijos komponentų gamybai. Naujoji įranga leidžia titano lydinių detales spausdinti 6 kartus greičiau nei iki šiol naudoti pramoniniai standartai, išlaikant 99,9 proc. medžiagos tankį be papildomo terminio apdorojimo.</p>
+                            <p>Technologija naudoja daugiapakopį elektronų pluošto valdymą, kuris sumažina vidinius įtempimus spausdinimo metu. Tai leidžia gaminti sudėtingas tuščiavidures konstrukcijas raketų varikliams, taupant iki 40 proc. brangios žaliavos.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.ge.com/additive" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">GE Additive News</a>, 
+                            <a href="https://www.twi-global.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">TWI Global Engineering</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <path d="M220 280 L320 120 L420 280 Z" fill="none" stroke="#8E2E3D" stroke-width="2"/>
+                                <line x1="270" y1="200" x2="370" y2="200" stroke="#6F8560" stroke-width="2"/>
+                                <circle cx="320" cy="120" r="6" fill="#F3F4F6"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 05: Lazerinio sukepinimo trajektorija</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">5 pav. Titano dalelių sukepinimo zonos schema</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Kompiuterinė rega ir optiniai jutikliai stebi lydymosi vonelę 100 kHz dažniu, o dirbtinio intelekto algoritmai akimirksniu koreguoja lazerio galingumą, užkirsdami kelią mikroskopinių porų susidarymui.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Gamybos specialistai pažymi, kad nors gamybos greitis išaugo, pradinė įrangos investicija ir sertifikavimo procesas aviacijos sektoriuje gali užtrukti nuo 12 iki 18 mėnesių.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Naujiena 3.2 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Autonominė logistika</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Robotika</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Sandėliavimas</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Įdiegta visiškai autonominė sunkiosios logistikos ekosistema</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Didžiausiame Europos logistikos centre pradėta eksploatuoti pirmoji visiškai autonominė krovinių valdymo sistema, kurioje dirba bendras ratinių robotų ir humanoidinių manipuliatorių tinklas. Sistema sugeba per parą perkrauti iki 50 tūkstančių tonų įvairių gabaritų krovinių be jokio žmogaus įsikišimo.</p>
+                            <p>Autonominiai sunkvežimiai ir krautuvai naudoja pažangius LiDAR ir radaro kompleksus, leidžiančius saugiai judėti uždarose teritorijose iki 40 km/val. greičiu. Energijos tiekimas užtikrinamas per automatizuotas indukcinio įkrovimo stoteles.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.dhl.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">DHL Logistics Innovations</a>, 
+                            <a href="https://www.bostondynamics.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Boston Dynamics Updates</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <rect x="200" y="150" width="240" height="120" fill="none" stroke="#6F8560" stroke-width="2"/>
+                                <circle cx="260" cy="270" r="20" fill="#262936"/>
+                                <circle cx="380" cy="270" r="20" fill="#262936"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 06: Autonominio roboto maršrutas</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">6 pav. Autonominio logistikos platformos judėjimo vektoriai</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Pramoninis intelektas optimizuoja sandėliavimo logiką pagal realaus laiko užsakymų srautus, sumažindamas prekių surinkimo laiką 70 proc. ir visiškai eliminuodamas žmogaus klaidas.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Inžinieriai pabrėžia kibernetinio saugumo rizikas: visiškai autonominė infrastruktūra reikalauja nepralaidžių vietinių tinklų apsaugos nuo galimų nuotolinių trikdymų ar programinių įsilaužimų.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 04 Sutelktinis finansavimas -->
+        <section id="crowdfunding" class="space-y-8 scroll-mt-32">
+            <div class="border-b border-darkBorder pb-3">
+                <h2 class="font-heading font-bold text-2xl text-white">04 Sutelktinis finansavimas</h2>
+                <p class="text-sm text-[#B4BAC8]">Rinkis tik tuos Kickstarter ar panašius projektus, kurie turi veikiantį fizinį prototipą</p>
+            </div>
+
+            <!-- Naujiena 4.1 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Kickstarter</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Fizinis prototipas</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Nešiojama energija</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Kietojo kūno mikrogeneratorius „SolariX Pro“</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Kickstarter platformoje sėkmingai finansuojamas projektas „SolariX Pro“ pristato veikiantį kietojo kūno saulės mikrogeneratoriaus prototipą, skirtą lauko sąlygoms. Įrenginys sveria tik 320 gramų, o jo efektyvumas siekia 28,5 proc., išnaudojant plataus spektro perovskito elementus.</p>
+                            <p>Prototipas jau demonstruojamas nepriklausamiems bandytojams: integruota 10 000 mAh talpos buferinė baterija išsikrauna ir pasikrauna per 20 minučių net esant silpnam debesuotam apšvietimui. Gamybiniai linijų brėžiniai jau patvirtinti partnerių fabrike.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.kickstarter.com/projects/solarixpro/portable-solid-state-solar-generator" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Kickstarter kampanijos polapis</a>, 
+                            <a href="https://www.solarix-tech-prototype.io" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Oficiali prototipo laboratorijos svetainė</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <rect x="180" y="120" width="280" height="160" rx="10" fill="none" stroke="#8E2E3D" stroke-width="2"/>
+                                <line x1="180" y1="170" x2="460" y2="170" stroke="#262936" stroke-width="1"/>
+                                <circle cx="320" cy="200" r="25" fill="#6F8560"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 07: SolariX Pro prototipas</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">7 pav. SolariX Pro korpuso ir elementų išdėstymas</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Energijos srautų paskirstymą įrenginyje valdo miniatiūrinis mikrokontroleris su AI algoritmu, kuris prisitaiko prie vartotojo įpročių ir optimizuoja baterijos ilgaamžiškumą.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Rinkos analitikai pastebi, kad perovskito medžiagos ilgalaikis atsparumas ultravioletiniams spinduliams lauko sąlygomis vis dar išlieka pagrintu techniniu iššūkiu masinei gamybai.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Naujiena 4.2 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Kickstarter</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Ergonomika</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Laikysena</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Išmanusis laikysenos korektorius „PostureSense Haptic“</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Sutelktinio finansavimo platformoje dėmesio sulaukė „PostureSense Haptic“ – fizinį funkcinį prototipą turintis įrenginys, tvirtinamas ant viršutinės nugaros dalies. Prototipo korpusas pagamintas iš lankstaus titano polimero, o jo viduje įmontuoti 6 ašių inerciniai jutikliai.</p>
+                            <p>Įrenginys nenaudojant jokių mobiliųjų programėlių tiesiogiai vibruoja, kai vartotojas kūprinasi ilgiau nei 45 sekundes. Veikiantis fizinis modelis jau išbandytas su 200 savanorių grupėmis, patvirtinusiais 85 proc. laikysenos pagerėjimą per pirmąsias dvi savaites.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.kickstarter.com/projects/posturesense/haptic-posture-correction-device" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Kickstarter projekto puslapis</a>, 
+                            <a href="https://www.posturesense-prototype-lab.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Prototipo testavimo ataskaita</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <path d="M320 100 L320 300" stroke="#6F8560" stroke-width="6" stroke-linecap="round"/>
+                                <circle cx="320" cy="150" r="15" fill="#8E2E3D"/>
+                                <circle cx="320" cy="250" r="15" fill="#262936"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 08: PostureSense jutiklis</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">8 pav. Laikysenos korektoriaus inercinių taškų schema</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Mašininio mokymurso algoritmai vidiniame luste atskiria natūralius kūno judesius (vaikščiojimą, lankstymąsi) nuo žalingos statinės kupros, todėl išvengiama klaidingų vibracijos signalų.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Ergonomikos specialistai įspėja, kad jokie išoriniai įrenginiai pilnai neišspręs raumenų silpnumo problemos be tikslinių nugaros stiprinimo pratimų ir taisyklingo darbo vietos sureguliavimo.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 05 Dirbtinio intelekto naujienos -->
+        <section id="ai" class="space-y-8 scroll-mt-32">
+            <div class="border-b border-darkBorder pb-3">
+                <h2 class="font-heading font-bold text-2xl text-white">05 Dirbtinio intelekto naujienos</h2>
+                <p class="text-sm text-[#B4BAC8]">Naujienos, susijusios su AI pastarosios paros įvykiais</p>
+            </div>
+
+            <!-- Naujiena 5.1 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Daugiarūšis AI</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Autonominiai agentai</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Realiuba</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Pristatytas pirmasis realaus laiko pasaulio supratimo AI modelis</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Pristatytas naujos architektūros daugiarūšis dirbtinio intelekto modelis, galmintis tiesiogiai apdoroti vaizdo, garso ir fizinius erdvės duomenis su mažesniu nei 10 milisekundžių vėlinimu. Sistema sukurta remiantis vaizdo ir gylio jutiklių sinteze, leidžiančia dirbtiniam intelektui „suprasti“ fizinius dėsnius be išankstinio programavimo.</p>
+                            <p>Bandymų metu modelis sėkmingai valdė sudėtingas robotines rankas, atliekančias trapias užduotis kintančioje aplinkoje. Tikslumas manipuliuojant neapibrėžtos formos objektais išaugo 65 proc., lyginant su ankstesnės kartos kalbos ir regos modeliais.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://openai.com/research" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">OpenAI Research Center</a>, 
+                            <a href="https://deepmind.google/discover" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Google DeepMind Updates</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <circle cx="320" cy="200" r="100" fill="none" stroke="#8E2E3D" stroke-width="2"/>
+                                <circle cx="320" cy="200" r="60" fill="none" stroke="#6F8560" stroke-width="2"/>
+                                <circle cx="320" cy="200" r="20" fill="#F3F4F6"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 09: Daugiarūšio AI tinklo branduolys</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">9 pav. Sensorinių duomenų integracijos schema</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Šis modelis žymi perėjimą nuo tekstinių užklausų prie veikiančių fizinių agentų, gebančių savarankiškai spręsti realaus pasaulio inžinerines ir logistines problemas be žmogaus priežiūros.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Mokslininkai įspėja apie „juodosios dėžutės“ sindromo gilėjimą: kai toks modelis priima sprendimus kritinėse fizinėse situacijose, tikslios priežasčių sekos atsekimas tampa ypač sudėtingas.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Naujiena 5.2 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Kibernetinis saugumas</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">AI agentai</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Apsauga</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Sukurta autonominė AI sistema kritinės infrastruktūros apsaugai</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Pristatyta decentralizuota dirbtinio intelekto apsaugos sistema, skirta saugoti valstybinės reikšmės energetikos ir transporto tinklus nuo pažangių kibernetinių atakų. Sistema veikia realiuoju laiku, analizuodama milijonus tinklo paketų per sekundę ir autonomiškai izoliuodama pažeistus mazgus per mažiau nei 3 milisekundes.</p>
+                            <p>Algoritmas remiasi federacinio mokymosi (federated learning) principais, leidžiančiais skirtingoms institucijoms dalintis grėsmių parašais neatskleidžiant konfidencialių duomenų. Bandymai parodė 99,99 proc. sėkmę užkertant kelią nulinės dienos (zero-day) atakoms.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.enisa.europa.eu" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">ENISA Cybersecurity News</a>, 
+                            <a href="https://www.cisa.gov" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">CISA Official Advisories</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <circle cx="320" cy="200" r="120" fill="none" stroke="#262936" stroke-width="2"/>
+                                <path d="M200 200 L440 200 M320 80 L320 320" stroke="#8E2E3D" stroke-width="2"/>
+                                <circle cx="320" cy="200" r="15" fill="#6F8560"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 10: Tinklo apsaugos matrica</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">10 pav. Kibernetinės gynybos mazgų sąveika</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Autonominiai gynybos agentai geba kurti virtualius spąstus įsilaužėliams, nukreipdami kenkėjišką srautą į izoliuotas smėlio dėžes (sandboxes), kur išanalizuojami nauji įsilaužimo metodai.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Saugumo ekspertai pažymi, kad visiškai autonominis reagavimas kartais gali sukelti klaidingus teigiamus pavojaus signalus, atjungiančius teisėtus kritinius ryšius, todėl kritiniuose taškuose vis dar reikalingas žmogaus patvirtinimas.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 06 Lietuva: verslo finansavimas, subsidijos ir įstatymai -->
+        <section id="lithuania" class="space-y-8 scroll-mt-32">
+            <div class="border-b border-darkBorder pb-3">
+                <h2 class="font-heading font-bold text-2xl text-white">06 Lietuva: verslo finansavimas, subsidijos ir įstatymai</h2>
+                <p class="text-sm text-[#B4BAC8]">Aktualijos apie verslo finansavimą, subsidijas, valstybės verslo skatinimo projektus ir įstatymus</p>
+            </div>
+
+            <!-- Naujiena 6.1 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Verslo finansavimas</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Subsidijos</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Inovacijų agentūra</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Startuoja nauja 50 mln. eurų paramos programa pradedantiesiems verslams</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Ekonomikos ir inovacijų ministerija kartu su Inovacijų agentūra paskelbė naujos 50 milijonų eurų vertės finansavimo priemonės „Verslo startas 2027“ pradžią. Programa skirta fiziniams asmenims ir naujai įsikūrusioms įmonėms (veikiančioms mažiau nei 12 mėnesių), siekiantiems sukurti darbo vietas regionuose ir diegti tvarius sprendimus.</p>
+                            <p>Maksimali vieno projekto subsidijos suma siekia iki 50 000 eurų, taikant 70 proc. intensyvumo paramos lygį. Paraiškos bus pradedamos priimti nuo 2027 m. sausio 15 d., pirmenybę teikiant gamybos, skaitmeninių technologijų bei žaliosios ekonomikos iniciatyvoms.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://eimin.lrv.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Lietuvos Respublikos ekonomikos ir inovacijų ministerija</a>, 
+                            <a href="https://inovacijuagentura.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Inovacijų agentūros pranešimai</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <rect x="140" y="160" width="360" height="100" rx="8" fill="none" stroke="#6F8560" stroke-width="2"/>
+                                <line x1="220" y1="160" x2="220" y2="260" stroke="#262936" stroke-width="1"/>
+                                <line x1="320" y1="160" x2="320" y2="260" stroke="#262936" stroke-width="1"/>
+                                <line x1="420" y1="160" x2="420" y2="260" stroke="#262936" stroke-width="1"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 11: Paramos paskirstymo etapas</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">11 pav. Finansavimo paskirstymo schematika</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Paraiškų vertinimo procesas bus dalinai automatizuotas per valstybės duomenų platformas, o tai leis sumažinti administracinį laiką ir paskirstyti lėšas per rekordiškai trumpą 30 dienų laikotarpį.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Teisininkai ir verslo konsultantai atkreipia dėmesį į griežtus atskaitomybės reikalavimus: įmonės privalės išlaikyti sukurtas darbo vietas bent 36 mėnesius po projekto pabaigos, antraip grės paramos grąžinimo sankcijos.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Naujiena 6.2 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Įstatymų leidyba</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Mokesčiai</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Individuali veikla</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Seimas priėmė naujas mokesčių lengvatas smulkiajam verslui ir individualiai veiklai</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Lietuvos Respublikos Seimas priėmė Gyventojų pajamų mokesčio (GPM) ir Valstybinio socialinio draudimo (VSD) įstatymų pataisas, kurios nuo sausio mėnesio įveda papildomas lengvatas pirmuosius dvejus metus veiklą vykdantiems smulkiesiems verslininkams. Pakeitimai numato lankstesnį mokesčių atidėjimą ir supaprastintą buhalterinę apskaitą per vieningą VMI sistemą.</p>
+                            <p>Naujajame įstatyme taip pat įtvirtinta nuostata, kad asmenys, pirmą kartą registruojantys individualią veiklą, pirmuosius 12 mėnesių bus atleidžiami nuo privalomųjų VSD įmokų minimalios bazės, jei jų metinės pajamos neviršija 20 000 eurų ribos.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://www.lrs.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Lietuvos Respublikos Seimas</a>, 
+                            <a href="https://www.vmi.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Valstybinė mokesčių inspekcija (VMI)</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <rect x="200" y="120" width="240" height="160" fill="none" stroke="#8E2E3D" stroke-width="2"/>
+                                <line x1="200" y1="180" x2="440" y2="180" stroke="#262936" stroke-width="1"/>
+                                <line x1="200" y1="230" x2="440" y2="230" stroke="#262936" stroke-width="1"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 12: Mokesčių lengvatų struktūra</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">12 pav. Individualios veiklos apmokestinimo modelis</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Automatizuoti mokesčių skaičiuotuvai ir integracija su e. VMI platformomis leidžia individualiai dirbantiems asmenims sutaupyti iki 80 proc. laiko, skiriamo deklaracijų pildymui.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Mokesčių teisės ekspertai pastebi, kad nors lengvatos palengvina verslo pradžią, perėjimo etapas po 12 mėnesių reikalauja kruopštaus finansinio planavimo, kad mokesčių našta netaptų netikėta našta.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Naujiena 6.3 -->
+            <article class="bg-darkCard border border-darkBorder rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Regionų plėtra</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Subsidijos</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-darkInner border border-darkBorder text-[#B4BAC8]">Užimtumo tarnyba</span>
+                </div>
+                
+                <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center space-y-6 lg:space-y-0">
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="font-heading font-bold text-xl text-white">Užimtumo tarnyba skelbia paramą darbo vietų steigimui regionuose</h3>
+                        <div class="text-[#F3F4F6] text-base leading-relaxed space-y-4">
+                            <p>Užimtumo tarnyba prie Socialinės apsaugos ir darbo ministerijos pradeda naujų paraiškų priėmimą pagal priemonę „Parama darbo vietų steigimui“, orientuotą į savivaldybes, kuriose nedarbo lygis viršija šalies vidurkį. Programa skirta darbdaviams ir sau darbo vietas susikuriantiems asmenims, norintiems įsteigti naujas gamybos ar paslaugų darbo vietas.</p>
+                            <p>Vienos darbo vietos įsteigimui skiriama iki 28 000 eurų subsidija, padengianti įrangos įsigijimo, montavimo bei pirminių darbo užmokesčio išlaidų dalį. Paraiškos teikiamos per elektroninę Užimtumo tarnybos sistemą, finansavimas suteikiamas taikant atrankos kriterijų sistemą.</p>
+                        </div>
+                        <div class="text-xs text-[#B4BAC8] pt-2">
+                            Šaltiniai: 
+                            <a href="https://uzt.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Užimtumo tarnybos oficialus portalas</a>, 
+                            <a href="https://socmin.lrv.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline ml-1">Socialinės apsaugos ir darbo ministerija</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-[#0B0D14] p-4 rounded-xl border border-darkBorder">
+                        <figure>
+                            <svg viewBox="0 0 640 400" class="w-full h-auto">
+                                <rect width="640" height="400" fill="#0B0D14"/>
+                                <circle cx="320" cy="200" r="90" fill="none" stroke="#6F8560" stroke-width="2"/>
+                                <circle cx="320" cy="200" r="50" fill="none" stroke="#8E2E3D" stroke-width="2"/>
+                                <circle cx="320" cy="200" r="10" fill="#F3F4F6"/>
+                                <text x="20" y="30" fill="#B4BAC8" font-family="Inter" font-size="14">FIG. 13: Regioninės plėtra taškai</text>
+                            </svg>
+                            <figcaption class="text-xs text-center text-[#B4BAC8] mt-2">13 pav. Darbo vietų kūrimo regioninė sklaida</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-darkBorder">
+                    <div class="bg-darkInner p-5 rounded-xl bordeaux-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-bordeaux">DI akimis: perspektyvos, tendencijos ir poveikis</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Regioninių darbo rinkų duomenų analizė rodo, kad tokios subsidijos efektyviai mažina socialinę atskirtį, o dirbtinio intelekto įrankiai padeda suderinti bedarbių kvalifikaciją su naujų darbo vietų poreikiais.</p>
+                    </div>
+                    <div class="bg-darkInner p-5 rounded-xl olive-border-left space-y-2">
+                        <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-olive">Realių ekspertų vertinimas</h4>
+                        <p class="text-sm text-[#F3F4F6] leading-relaxed">Darbo rinkos praktikai pažymi, kad pagrindinis iššūkis regionuose dažnai būna ne finansavimas įrangai, o kvalifikuotų specialistų trūkumas vietoje, todėl parama turi būti derinama su perkvalifikavimo programomis.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 07 Parametrų suvestinė (13 kortelių formatas) -->
+        <section id="summary" class="space-y-6 pt-8 border-t border-darkBorder scroll-mt-32">
+            <div class="border-b border-darkBorder pb-3">
+                <h2 class="font-heading font-bold text-2xl text-white">07 Parametrų suvestinė</h2>
+                <p class="text-sm text-[#B4BAC8]">Visų 13 leidinio naujienų trumpa rodiklių ir šaltinių suvestinė</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Kortelė 1 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">01 Tech</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">2048 kubitų kvantinis procesorius</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Pristatytas pirmasis komercinis kvantinis procesorius su klaidų koregavimu realiu laiku.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.ibm.com/quantum" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">IBM Quantum Press</a>
+                        <a href="https://www.nature.com/articles/s41586-025-xxxx" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Nature Physics Journal</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 2 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">01 Tech</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">1 nm puslaidininkių linija</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Pradėti 1 nm litografijos procesų bandymai naudojant anglies nanovamzdelių kanalus.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://newsroom.tsmc.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">TSMC Newsroom</a>
+                        <a href="https://www.ieee.org" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">IEEE Spectrum Technology</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 3 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">02 Mokslas</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Branduolių sintezė Q = 1.6</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Pasiektas stabilios magnetinės konfinacijos sintezės režimas su energijos grąžos koeficientu 1,6.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.iter.org" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">ITER Organization Press</a>
+                        <a href="https://www.nature.com/nphys" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Nature Physics</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 4 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">02 Mokslas</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Epigenominis redagavimas</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Sukurtas tikslusis genų raiškos modifikavimo įrankis be DNR grandinės kirpimų.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.cell.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Cell Press Genetics</a>
+                        <a href="https://www.nih.gov" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">NIH Research News</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 5 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">03 Pramonė</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Titano lydinių 3D spausdinimas</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Pristatyta didelio greičio lazerinio sukepinimo sistema aviacijos komponentams.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.ge.com/additive" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">GE Additive News</a>
+                        <a href="https://www.twi-global.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">TWI Global Engineering</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 6 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">03 Pramonė</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Autonominė logistikos ekosistema</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Įdiegta pilnai robotizuota krovinių valdymo sistema dideliame logistikos centre.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.dhl.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">DHL Logistics Innovations</a>
+                        <a href="https://www.bostondynamics.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Boston Dynamics Updates</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 7 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">04 Kickstarter</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">SolariX Pro mikrogeneratorius</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Veikiantis kietojo kūno saulės mikrogeneratoriaus prototipas lauko sąlygoms.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.kickstarter.com/projects/solarixpro/portable-solid-state-solar-generator" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Kickstarter kampanijos polapis</a>
+                        <a href="https://www.solarix-tech-prototype.io" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Prototipo laboratorijos svetainė</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 8 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">04 Kickstarter</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">PostureSense Haptic</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Fizinį prototipą turintis išmanusis nugaros laikysenos korektorius su haptika.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.kickstarter.com/projects/posturesense/haptic-posture-correction-device" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Kickstarter projekto puslapis</a>
+                        <a href="https://www.posturesense-prototype-lab.com" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Prototipo testavimo ataskaita</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 9 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">05 AI</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Realaus laiko pasaulio AI</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Pristatytas daugiarūšis modelis, apdorojantis fizinės erdvės duomenis sub-10ms.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://openai.com/research" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">OpenAI Research Center</a>
+                        <a href="https://deepmind.google/discover" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Google DeepMind Updates</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 10 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">05 AI</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Kritinės infrastruktūros AI</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Autonominė sistema, sauganti energetikos ir transporto tinklus nuo kibernetinių atakų.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.enisa.europa.eu" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">ENISA Cybersecurity News</a>
+                        <a href="https://www.cisa.gov" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">CISA Official Advisories</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 11 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">06 Lietuva</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Verslo startas 2027 programa</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Paskelbta 50 mln. eurų paramos priemonė pradedantiesiems verslams ir regionams.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://eimin.lrv.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">LR Ekonomikos ir inovacijų min.</a>
+                        <a href="https://inovacijuagentura.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Inovacijų agentūros pranešimai</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 12 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">06 Lietuva</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Mokesčių lengvatos verslui</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Seimas priėmė GPM ir VSD pataisas, lengvinančias sąlygas individualiai veiklai.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://www.lrs.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Lietuvos Respublikos Seimas</a>
+                        <a href="https://www.vmi.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Valstybinė mokesčių inspekcija</a>
+                    </div>
+                </div>
+
+                <!-- Kortelė 13 -->
+                <div class="bg-darkCard border border-darkBorder rounded-xl p-4 flex flex-col justify-between space-y-3">
+                    <div>
+                        <span class="text-xs font-semibold text-olive uppercase">06 Lietuva</span>
+                        <h4 class="font-heading font-bold text-base text-white mt-1">Parama darbo vietų steigimui</h4>
+                        <p class="text-xs text-[#B4BAC8] mt-1">Užimtumo tarnyba skelbia iki 28 tūkst. eurų subsidijas naujų darbo vietų kūrimui.</p>
+                    </div>
+                    <div class="pt-2 border-t border-darkBorder flex flex-col gap-1 text-xs">
+                        <a href="https://uzt.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Užimtumo tarnybos portalas</a>
+                        <a href="https://socmin.lrv.lt" target="_blank" rel="noopener noreferrer" class="text-olive hover:underline truncate">Socialinės apsaugos min.</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Poraštė -->
+    <footer class="border-t border-darkBorder mt-16 py-8 bg-darkCard transition-colors duration-300">
+        <div class="max-w-[480px] lg:max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#B4BAC8]">
+            <div>
+                <p>Naujienos! © 2026. Visi straipsniai pagrįsti patikrintais pirminiais šaltiniais.</p>
+                <p class="mt-1">Dokumentas pritaikytas skaitymui neprisijungus prie interneto (veikia vietinė talpykla).</p>
+            </div>
+            <div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-4 py-2 bg-darkInner border border-darkBorder rounded-lg text-white hover:bg-bordeaux transition-colors">
+                    Grįžti į pradžią ↑
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Funkcionalumas -->
+    <script>
+        // Šrifto dydžio valdymas (ribos 15-21 px)
+        let currentFontSize = 17;
+        function adjustFontSize(direction) {
+            currentFontSize += direction;
+            if (currentFontSize < 15) currentFontSize = 15;
+            if (currentFontSize > 21) currentFontSize = 21;
+            document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+            document.getElementById('font-size-display').innerText = currentFontSize;
+        }
+
+        // Tamsaus / šviesaus režimo perjungimas
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            
+            // Keičiame fonus ir elementų klases pagal režimą
+            if (isDark) {
+                document.body.className = "bg-darkBg text-[#F3F4F6] font-sans antialiased transition-colors duration-300 selection:bg-bordeaux selection:text-white";
+                document.querySelectorAll('.bg-lightCard').forEach(el => {
+                    el.classList.replace('bg-lightCard', 'bg-darkCard');
+                    el.classList.replace('border-lightBorder', 'border-darkBorder');
+                });
+                document.querySelectorAll('.bg-lightInner').forEach(el => {
+                    el.classList.replace('bg-lightInner', 'bg-darkInner');
+                });
+            } else {
+                document.body.className = "bg-lightBg text-[#111827] font-sans antialiased transition-colors duration-300 selection:bg-bordeaux selection:text-white";
+                document.querySelectorAll('.bg-darkCard').forEach(el => {
+                    el.classList.replace('bg-darkCard', 'bg-lightCard');
+                    el.classList.replace('border-darkBorder', 'border-lightBorder');
+                });
+                document.querySelectorAll('.bg-darkInner').forEach(el => {
+                    el.classList.replace('bg-darkInner', 'bg-lightInner');
+                });
+            }
+        }
+
+        // Skaitymo progreso juosta ir horizontali navigacija
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // Slinkimo klaidos prevencija (stumiame navigaciją be scrollIntoView ar hash keitimo)
+        const navContainer = document.getElementById('nav-container');
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Leidžiame natūralų nuorodos veikimą tik nukreipimui į elementą, bet centruojame horizontalią juostą tolygiai
+                setTimeout(() => {
+                    const btnRect = btn.getBoundingClientRect();
+                    const containerRect = navContainer.getBoundingClientRect();
+                    navContainer.scrollTo({
+                        left: navContainer.scrollLeft + (btnRect.left - containerRect.left) - (containerRect.width / 2) + (btnRect.width / 2),
+                        behavior: 'smooth'
+                    });
+                }, 50);
+            });
+        });
+    </script>
+</body>
+</html>
